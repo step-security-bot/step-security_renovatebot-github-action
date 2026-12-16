@@ -45,7 +45,7 @@ export class Renovate {
     dockerArgs.push('--env', 'FORCE_COLOR=3');
 
     if (!this.input.toEnvironmentVariables().some((e) => e.key === Renovate.userAgentKey)) {
-      dockerArguments.push(`--env "${Renovate.userAgentKey}=${Renovate.defaultUserAgent}"`);
+      dockerArgs.push('--env', `${Renovate.userAgentKey}=${Renovate.defaultUserAgent}`);
     }
 
     const configurationFile = this.input.configurationFile();

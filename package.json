@@ -9,11 +9,11 @@
   },
   "license": "GPL-3.0-or-later",
   "author": "step-security",
-  "publisher": "step-security",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/step-security/renovatebot-github-action.git"
   },
+  "publisher": "step-security",
   "type": "module",
   "main": "src/index.ts",
   "scripts": {
