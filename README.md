@@ -108,7 +108,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Self-hosted Renovate
-        uses: step-security/renovatebot-github-action@v46
+        uses: step-security/renovatebot-github-action@v48
         with:
           docker-cmd-file: .github/renovate-entrypoint.sh
           docker-user: root
@@ -151,7 +151,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Self-hosted Renovate
-        uses: step-security/renovatebot-github-action@v46
+        uses: step-security/renovatebot-github-action@v48
         with:
           token: ${{ secrets.RENOVATE_TOKEN }}
           docker-volumes: |
@@ -207,7 +207,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Self-hosted Renovate
-        uses: step-security/renovatebot-github-action@v46
+        uses: step-security/renovatebot-github-action@v48
         with:
           renovate-image: myproxyhub.domain.com/renovate/renovate
           token: ${{ secrets.RENOVATE_TOKEN }}
@@ -224,7 +224,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Self-hosted Renovate
-        uses: step-security/renovatebot-github-action@v46
+        uses: step-security/renovatebot-github-action@v48
         with:
           token: ${{ secrets.RENOVATE_TOKEN }}
 ```
@@ -240,7 +240,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
       - name: Self-hosted Renovate
-        uses: step-security/renovatebot-github-action@v46
+        uses: step-security/renovatebot-github-action@v48
         with:
           renovate-image: ghcr.io/renovatebot/renovate@sha256:0f7ba2b70c5d1a7e2d95b0f6c3d5b4a1e2f6b6a1e2f6b6a1e2f6b6a1e2f6b6a1
           token: ${{ secrets.RENOVATE_TOKEN }}
@@ -252,7 +252,7 @@ The Renovate version to use.
 If omitted the action will use the [`default version`](./action.yml#L28) Docker tag.
 Check [the available tags on Docker Hub](https://hub.docker.com/r/renovate/renovate/tags).
 
-This sample will use `ghcr.io/renovatebot/renovate:44.222.5` image.
+This sample will use `ghcr.io/renovatebot/renovate:45.17.0` image.
 
 ```yml
 ....
@@ -263,9 +263,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Self-hosted Renovate
-        uses: step-security/renovatebot-github-action@v46
+        uses: step-security/renovatebot-github-action@v48
         with:
-          renovate-version: 44.222.5
+          renovate-version: 45.17.0
           token: ${{ secrets.RENOVATE_TOKEN }}
 ```
 
@@ -280,7 +280,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Self-hosted Renovate
-        uses: step-security/renovatebot-github-action@v46
+        uses: step-security/renovatebot-github-action@v48
         with:
           renovate-version: full
           token: ${{ secrets.RENOVATE_TOKEN }}
@@ -311,7 +311,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Self-hosted Renovate
-        uses: step-security/renovatebot-github-action@v46
+        uses: step-security/renovatebot-github-action@v48
         with:
           configurationFile: example/renovate-config.js
           token: ${{ secrets.RENOVATE_TOKEN }}
@@ -324,7 +324,7 @@ If you want to use the Renovate Action on a GitHub Enterprise instance you have 
 ```yml
 ....
       - name: Self-hosted Renovate
-        uses: step-security/renovatebot-github-action@v46
+        uses: step-security/renovatebot-github-action@v48
         with:
           configurationFile: example/renovate-config.js
           token: ${{ secrets.RENOVATE_TOKEN }}
@@ -371,7 +371,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Self-hosted Renovate
-        uses: step-security/renovatebot-github-action@v46
+        uses: step-security/renovatebot-github-action@v48
         with:
           configurationFile: example/renovate-config.js
           token: '${{ steps.get_token.outputs.token }}'
@@ -386,7 +386,7 @@ For example:
 
 ```yaml
 - name: Self-hosted Renovate
-  uses: step-security/renovatebot-github-action@v46
+  uses: step-security/renovatebot-github-action@v48
   with:
     token: '${{ steps.get_token.outputs.token }}'
   env:
@@ -412,7 +412,7 @@ For example if you wish to pass through some credentials for a [host rule](https
          - name: Checkout
            uses: actions/checkout@v7
          - name: Self-hosted Renovate
-           uses: step-security/renovatebot-github-action@v46
+           uses: step-security/renovatebot-github-action@v48
            with:
              configurationFile: example/renovate-config.js
              token: ${{ secrets.RENOVATE_TOKEN }}
@@ -435,6 +435,12 @@ For example if you wish to pass through some credentials for a [host rule](https
    };
    ```
 
+### User agent
+
+By default, the Action sets [`RENOVATE_USER_AGENT`](https://docs.renovatebot.com/self-hosted-configuration/#useragent) to `Renovate/{{renovateVersion}} (https://github.com/step-security/renovatebot-github-action)`, so that operators of registries can identify traffic coming from this Action.
+
+To override it, set the `RENOVATE_USER_AGENT` environment variable on the Action step.
+
 ### Passing other environment variables
 
 There are two ways to pass additional variables through to the Renovate container:
@@ -453,7 +459,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Self-hosted Renovate
-        uses: step-security/renovatebot-github-action@v46
+        uses: step-security/renovatebot-github-action@v48
         with:
           configurationFile: example/renovate-config.js
           token: ${{ secrets.RENOVATE_TOKEN }}
@@ -476,7 +482,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
       - name: Self-hosted Renovate
-        uses: step-security/renovatebot-github-action@v46
+        uses: step-security/renovatebot-github-action@v48
         with:
           configurationFile: example/renovate-config.js
           token: ${{ secrets.RENOVATE_TOKEN }}
@@ -567,11 +573,11 @@ jobs:
           sudo chown -R 12021:0 /tmp/renovate/
           ls -R $cache_dir
 
-      - uses: step-security/renovatebot-github-action@v46
+      - uses: step-security/renovatebot-github-action@v48
         with:
           configurationFile: renovate.json5
           token: ${{ secrets.RENOVATE_TOKEN }}
-          renovate-version: 44.222.5
+          renovate-version: 45.17.0
         env:
           # This enables the cache -- if this is set, it's not necessary to add it to renovate.json.
           RENOVATE_REPOSITORY_CACHE: ${{ github.event.inputs.repoCache || 'enabled' }}
@@ -605,7 +611,7 @@ To enable debug logging, add the environment variable `LOG_LEVEL: 'debug'` to th
 
 ```yml
 - name: Self-hosted Renovate
-  uses: step-security/renovatebot-github-action@v46
+  uses: step-security/renovatebot-github-action@v48
   with:
     configurationFile: example/renovate-config.js
     token: ${{ secrets.RENOVATE_TOKEN }}
