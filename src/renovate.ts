@@ -8,7 +8,7 @@ export class Renovate {
   static dockerGroupRegex = /^docker:x:(?<groupId>[1-9][0-9]*):/m;
   private static readonly userAgentKey = 'RENOVATE_USER_AGENT';
   private static readonly defaultUserAgent =
-    'Renovate/{{renovateVersion}} (https://github.com/renovatebot/github-action)';
+    'Renovate/{{renovateVersion}} (https://github.com/step-security/renovatebot-github-action)';
   private configFileMountDir = '/github-action';
 
   private docker: Docker;

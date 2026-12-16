@@ -46785,7 +46785,7 @@ class Renovate {
     input;
     static dockerGroupRegex = /^docker:x:(?<groupId>[1-9][0-9]*):/m;
     static userAgentKey = 'RENOVATE_USER_AGENT';
-    static defaultUserAgent = 'Renovate/{{renovateVersion}} (https://github.com/renovatebot/github-action)';
+    static defaultUserAgent = 'Renovate/{{renovateVersion}} (https://github.com/step-security/renovatebot-github-action)';
     configFileMountDir = '/github-action';
     docker;
     constructor(input) {

@@ -7,7 +7,7 @@
   "platform": "github",
   "forkProcessing": "enabled",
   "repositories": [
-    "renovatebot/github-action",
+    "step-security/renovatebot-github-action",
     "renovate-tests/cocoapods1",
     "renovate-tests/gomod1"
   ],
